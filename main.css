@@ -6,7 +6,7 @@ body {
     background: #382218;
     color: white;
     text-align: center;
-    font-family: cursive;
+    font-family: 'Courier New', Courier, monospace;
     font-size: min(18px);
     padding: 16px;
     min-height: 100vh;

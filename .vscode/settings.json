@@ -1,0 +1,6 @@
+{
+  "livePreview.defaultPreviewPath": "/index.html",
+  "livePreview.openPreviewTarget": "Embedded Preview",
+  "livePreview.autoRefreshPreview": "On All Changes in Editor",
+  "livePreview.useIntegratedBrowser": false
+}

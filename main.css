@@ -2,6 +2,15 @@ h1 {
     color: white;
     font-size: 30px;
 }
+body {
+    background: #382218;
+    color: white;
+    text-align: center;
+    font-family: cursive;
+    font-size: min(18px);
+    padding: 16px;
+    min-height: 100vh;
+}
 * {
     box-sizing: border-box;
 }

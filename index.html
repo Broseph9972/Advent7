@@ -9,6 +9,7 @@
 </head>
 
 <body>
+    <div id="snow" aria-hidden="true"></div>
     <h1>CHRISTMAS YAY</h1>
     <p id="count">0 messages!</p>
     <p id="hint" hidden>tap the tree</p>
@@ -35,6 +36,10 @@
 
             <label for="messageInput">your message</label>
             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+            <label class="spoilerOption">
+                <input id="spoilerInput" type="checkbox">
+                Mark as spoiler
+            </label>
 
             <p class="note">Everyone who visits this page can read your message!</p>
             <button type="submit">hang gift on tree :D</button>
@@ -44,13 +49,16 @@
 
     <dialog id="readBox">
         <img id="readGift" alt="" width="80">
-        <p id="readMessage"></p>
+        <button type="button" id="revealButton" aria-controls="readMessage" hidden>Reveal spoiler</button>
+        <p id="readMessage" tabindex="-1"></p>
         <p id="readName" class="note"></p>
         <button id="closeButton" class="outline">close</button>
     </dialog>
 
     <script src="config.js"></script>
     <script src="script.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+        onload="connectLive()" onerror="liveUnavailable()"></script>
 </body>
 
 </html>

@@ -1,4 +1,3 @@
-const db = supabase.createClient(projectUrl, publishableKey);
 const displayedGifts = new Set();
 
 const byId = id => document.getElementById(id);
@@ -14,11 +13,13 @@ async function gifts(data) {
     const url = projectUrl.trim().replace(/\/$/, "") + "/rest/v1/gifts";
     const response = await fetch(data ? url : url + "?select=*&order=created_at.desc,id.desc&limit=500", {
         method: data ? "POST" : "GET",
-        headers: { apikey: publishableKey, "Content-Type": "application/json" },
+        headers: { apikey: publishableKey, "Content-Type": "application/json",
+            ...(data ? { Prefer: "return=representation" } : {}) },
         body: JSON.stringify(data)
     });
     if (!response.ok) throw new Error("Supabase HTTP " + response.status);
-    if (!data) return response.json();
+    const rows = await response.json();
+    return data ? rows[0] : rows;
 }
 
 function showGift(item) {
@@ -34,12 +35,21 @@ function showGift(item) {
     button.append(image);
     button.onclick = () => {
         byId("readGift").src = item.gift;
-        byId("readMessage").textContent = item.message;
+        const message = byId("readMessage");
+        const reveal = byId("revealButton");
+        message.hidden = Boolean(item.spoiler);
+        message.textContent = item.spoiler ? "" : item.message;
+        reveal.hidden = !item.spoiler;
+        reveal.onclick = () => {
+            message.textContent = item.message;
+            message.hidden = false;
+            reveal.hidden = true;
+            message.focus();
+        };
         byId("readName").textContent = "From " + item.name;
         byId("readBox").showModal();
     };
     tree.append(button);
-    displayedGifts.add(item.id);
     total++;
     byId("count").textContent = total + (total === 1 ? " message!" : " messages!");
 }
@@ -70,23 +80,16 @@ form.onsubmit = async event => {
         ...position,
         gift: new FormData(form).get("gift"),
         name: byId("nameInput").value.trim(),
-        message: byId("messageInput").value.trim()
+        message: byId("messageInput").value.trim(),
+        spoiler: byId("spoilerInput").checked
     };
-    
+
     if (!item.name || !item.message) return alert("Enter a name and message.");
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = byId("formCancel").disabled = true;
     byId("writeBox").oncancel = e => e.preventDefault();
     try {
-const { data, error } = await db
-    .from("gifts")
-    .insert(item)
-    .select()
-    .single();
-
-if (error) throw error;
-
-showGift(data);
+        showGift(preview ? { ...item, id: total } : await gifts(item));
         form.reset();
         byId("writeBox").close();
     } catch {
@@ -102,23 +105,52 @@ async function start() {
         statusLine.textContent = previewNote;
         return;
     }
-    byId("hangButton").disabled = true;
     try {
         const rows = await gifts();
         rows.reverse().forEach(showGift);
         if (rows.length === 500) statusLine.textContent = "Showing the latest 500 gifts.";
-        byId("hangButton").disabled = false;
     } catch {
         statusLine.textContent = "Couldn't load gifts. Check config.js, setup.sql and your connection, then refresh.";
     }
 }
 start();
-db.channel("tree-gifts")
-    .on("postgres_changes", {
-        event: "INSERT",
-        schema: "public",
-        table: "gifts"
-    }, function (payload) {
-        showGift(payload.new);
-    })
-    .subscribe();
+
+function liveUnavailable() {
+    if (!preview && !statusLine.textContent) {
+        statusLine.textContent = "Live updates unavailable. Refresh to see new gifts.";
+    }
+}
+
+function connectLive() {
+    if (preview) return;
+    const db = supabase.createClient(projectUrl, publishableKey);
+    db.channel("tree-gifts")
+        .on("postgres_changes", {
+            event: "INSERT",
+            schema: "public",
+            table: "gifts"
+        }, payload => showGift(payload.new))
+        .subscribe(state => {
+            if (state === "CHANNEL_ERROR" || state === "TIMED_OUT") liveUnavailable();
+        });
+}
+
+function addSnow() {
+    const snow = byId("snow");
+    const count = Math.min(120, Math.max(32, Math.round(innerWidth / 15)));
+    for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        const depth = Math.random();
+        const duration = 24 - depth * 13;
+        flake.textContent = i % 3 === 0 ? "❄︎" : "•";
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = 10 + depth * 14 + "px";
+        flake.style.opacity = 0.3 + depth * 0.5;
+        flake.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+        flake.style.animationDuration = duration + "s";
+        // Start partway through the fall so the sky is full on first load.
+        flake.style.animationDelay = -Math.random() * duration + "s";
+        snow.append(flake);
+    }
+}
+addSnow();

@@ -1,18 +1,48 @@
+@font-face {
+    font-family: 'AugiePixel';
+    src: url('assets/augiepixel.ttf') format('truetype');
+    font-display: swap;
+}
+
 h1 {
     color: white;
     font-size: 30px;
 }
 body {
+    isolation: isolate;
     background: #a11e1e72;
     color: white;
     text-align: center;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'AugiePixel', 'Courier New', Courier, monospace;
     font-size: min(18px);
     padding: 16px;
     min-height: 100vh;
 }
 * {
     box-sizing: border-box;
+}
+#snow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+#snow span {
+    position: absolute;
+    top: -32px;
+    font-family: 'Segoe UI Symbol', sans-serif;
+    line-height: 1;
+    animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+    from { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(var(--drift), calc(50vh + 16px)) rotate(90deg); }
+    to { transform: translate(0, calc(100vh + 32px)) rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #snow span { animation-play-state: paused; }
 }
 #tree {
     position: relative;
@@ -55,11 +85,48 @@ dialog {
     border-radius: 14px;
     overflow-wrap: anywhere;
 }
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+#picker input:checked + img {
+    border-color: green;
+    background: #e5f3e9;
+}
 dialog::backdrop { background: #28091999; }
 #picker { display: flex; justify-content: center; }
 #picker img { width: min(18vw, 72px); vertical-align: middle; }
 #picker input:checked + img { outline: 2px solid currentColor; }
 #nameInput, textarea { display: block; width: 100%; margin: 6px auto 14px; }
+.spoilerOption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+#spoilerInput { accent-color: #631526; width: 18px; height: 18px; }
+#readGift { display: block; margin: 0 auto 12px; }
+#revealButton {
+    color: white;
+    background: #631526;
+    border: 2px dashed white;
+    border-radius: 8px;
+    padding: 10px 16px;
+}
 #readMessage { white-space: pre-wrap; }
 .gift { border: none; background: transparent; padding: 0; }
 .gift img { display: block; width: 100%; }

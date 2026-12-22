@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHRISTMAS YAY</title>
+    <title>MERRY CHRISTMAS</title>
     <link rel="stylesheet" href="main.css">
 </head>
 
@@ -24,41 +24,42 @@
         <form id="form">
             <h2>Send me a message :D</h2>
 
-            <p>Pick a very well drawn gift :</p>
+            <p>Pick a cool handdrawn gift icon thing:</p>
             <div id="picker">
                 <label><input type="radio" name="gift" value="assets/gift1.png" checked><img src="assets/gift1.png" alt="Gift 1"></label>
                 <label><input type="radio" name="gift" value="assets/gift2.png"><img src="assets/gift2.png" alt="Gift 2"></label>
                 <label><input type="radio" name="gift" value="assets/gift3.png"><img src="assets/gift3.png" alt="Gift 3"></label>
             </div>
 
-            <label for="nameInput">your name</label>
+            <label for="nameInput">your name (or stay anonymous)</label>
             <input id="nameInput" type="text" maxlength="30" required>
 
-            <label for="messageInput">your message</label>
+            <label for="messageInput">like say stuff here</label>
             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
             <label class="spoilerOption">
                 <input id="spoilerInput" type="checkbox">
-                Mark as spoiler
+                spoiler (like i cant see it until i click a button)
             </label>
 
-            <p class="note">Everyone who visits this page can read your message!</p>
+            <p class="note">btw everyone can see ur message</p>
             <button type="submit">hang gift on tree :D</button>
-            <button type="button" id="formCancel" class="outline">cancel</button>
+            <button type="button" id="formCancel" class="outline">cancel (evil)</button>
         </form>
     </dialog>
 
     <dialog id="readBox">
         <img id="readGift" alt="" width="80">
-        <button type="button" id="revealButton" aria-controls="readMessage" hidden>Reveal spoiler</button>
+        <button type="button" id="revealButton" aria-controls="readMessage" hidden>unspoil</button>
         <p id="readMessage" tabindex="-1"></p>
         <p id="readName" class="note"></p>
-        <button id="closeButton" class="outline">close</button>
+        <button id="closeButton" class="outline">❌</button>
     </dialog>
 
     <script src="config.js"></script>
     <script src="script.js"></script>
     <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
         onload="connectLive()" onerror="liveUnavailable()"></script>
+    <footer><p>Made by joseph stein, 12.21.26</p></footer>
 </body>
 
 </html>

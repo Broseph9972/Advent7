@@ -10,7 +10,7 @@ h1 {
 }
 body {
     isolation: isolate;
-    background: #a11e1e72;
+    background: #047eea72;
     color: white;
     text-align: center;
     font-family: 'AugiePixel', 'Courier New', Courier, monospace;
@@ -56,7 +56,7 @@ body {
     height: auto;
 }
 #tree.placing {
-    outline: 3px dashed gold;
+    outline: 3px dashed rgb(228, 122, 0);
 }
 .outline {
     background: transparent;
@@ -79,7 +79,7 @@ button, #picker label { cursor: pointer; }
 button, input, textarea { font: inherit; padding: 6px; }
 dialog {
     max-width: min(92vw, 400px);
-    color: #631526;
+    color: #a20829;
     border: 3px solid currentColor;
     border-radius: 14px;
     overflow-wrap: anywhere;
@@ -103,8 +103,8 @@ dialog {
     cursor: pointer;
 }
 #picker input:checked + img {
-    border-color: green;
-    background: #e5f3e9;
+    border-color: rgb(32, 214, 32);
+    background: #c9f0d4;
 }
 dialog::backdrop { background: #28091999; }
 #picker { display: flex; justify-content: center; }

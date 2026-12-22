@@ -46,3 +46,22 @@ body {
 #tree.placing .gift {
     pointer-events: none;
 }
+button, #picker label { cursor: pointer; }
+button, input, textarea { font: inherit; padding: 6px; }
+dialog {
+    max-width: min(92vw, 400px);
+    color: #631526;
+    border: 3px solid currentColor;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #28091999; }
+#picker { display: flex; justify-content: center; }
+#picker img { width: min(18vw, 72px); vertical-align: middle; }
+#picker input:checked + img { outline: 2px solid currentColor; }
+#nameInput, textarea { display: block; width: 100%; margin: 6px auto 14px; }
+#readMessage { white-space: pre-wrap; }
+.gift { border: none; background: transparent; padding: 0; }
+.gift img { display: block; width: 100%; }
+#tree.placing { cursor: crosshair; }
+#status { color: #48101a; }

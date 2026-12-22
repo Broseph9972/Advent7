@@ -1,3 +1,6 @@
+const db = supabase.createClient(projectUrl, publishableKey);
+const displayedGifts = new Set();
+
 const byId = id => document.getElementById(id);
 const tree = byId("tree");
 const form = byId("form");
@@ -19,6 +22,8 @@ async function gifts(data) {
 }
 
 function showGift(item) {
+    if (displayedGifts.has(item.id)) return;
+    displayedGifts.add(item.id);
     const button = document.createElement("button");
     button.className = "gift";
     button.style.left = item.x + "%";
@@ -34,6 +39,7 @@ function showGift(item) {
         byId("readBox").showModal();
     };
     tree.append(button);
+    displayedGifts.add(item.id);
     total++;
     byId("count").textContent = total + (total === 1 ? " message!" : " messages!");
 }
@@ -66,13 +72,21 @@ form.onsubmit = async event => {
         name: byId("nameInput").value.trim(),
         message: byId("messageInput").value.trim()
     };
+    
     if (!item.name || !item.message) return alert("Enter a name and message.");
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = byId("formCancel").disabled = true;
     byId("writeBox").oncancel = e => e.preventDefault();
     try {
-        if (!preview) await gifts(item);
-        showGift(item);
+const { data, error } = await db
+    .from("gifts")
+    .insert(item)
+    .select()
+    .single();
+
+if (error) throw error;
+
+showGift(data);
         form.reset();
         byId("writeBox").close();
     } catch {
@@ -99,3 +113,12 @@ async function start() {
     }
 }
 start();
+db.channel("tree-gifts")
+    .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "gifts"
+    }, function (payload) {
+        showGift(payload.new);
+    })
+    .subscribe();

@@ -46,14 +46,13 @@ body {
 }
 #tree {
     position: relative;
-    width: fit-content;
+    width: min(100%, 90vw, 900px);
     margin: 16px auto;
 }
  
 #treeImage {
     display: block;
-    width: 300px;
-    max-width: 80vw;
+    width: 100%;
     height: auto;
 }
 #tree.placing {
